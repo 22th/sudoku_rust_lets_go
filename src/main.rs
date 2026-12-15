@@ -1,3 +1,4 @@
+use core::num;
 use std::io;
 use std::cmp::Ordering;
 use std::ops::ControlFlow::Continue;
@@ -16,12 +17,22 @@ fn main() {
         Ok(num) => num,
         Err(_) => 9,
     };
+    
+    let mut grid_str: String = "0".repeat(border*border);
+    dbg!(&grid_str.len());
 
-    let mut grid_str: String = "0".repeat(border^border);
-    for number in (0..border) {
-        println!("{number}")
+    for number in 0..border {
+        
+        dbg!(number);
+        let slice_start: usize = 0 + border * number;
+        let slice_end: usize = 0 + border * (number + 1);
+        grid_str.replace_range(&slice_end-1..slice_end, &number.to_string());
+        dbg!(&slice_start);
+        dbg!(&slice_end);
+        let curr_slice = &grid_str[slice_start..slice_end];
+        println!("{curr_slice}")
     }
-
+    println!("{grid_str}")
 
 }
 
