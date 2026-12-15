@@ -1,7 +1,29 @@
 use std::io;
 use std::cmp::Ordering;
+use std::ops::ControlFlow::Continue;
 
 use rand::prelude::*;
+
+fn main() {
+    println!("how big of a grid?");
+    let mut border_inp: String = String::new();
+
+    io::stdin()
+        .read_line(&mut border_inp)
+        .expect("failed to read");
+
+    let border: usize = match border_inp.trim().parse() {
+        Ok(num) => num,
+        Err(_) => 9,
+    };
+
+    let mut grid_str: String = "0".repeat(border^border);
+    for number in (0..border) {
+        println!("{number}")
+    }
+
+
+}
 
 fn guessing_game() {
     println!("Guess the number!");
